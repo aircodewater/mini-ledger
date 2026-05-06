@@ -19,29 +19,33 @@ export function HomePage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">轻记账</h1>
-        <p className="mt-1 text-sm text-slate-500">{monthLabel}概览</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          轻记账
+        </h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{monthLabel}概览</p>
       </header>
 
-      <section className="grid grid-cols-3 gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+      <section className="grid grid-cols-3 gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
         <div>
-          <p className="text-xs text-slate-500">总收入</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">总收入</p>
           <p className="mt-1 font-semibold tabular-nums text-emerald-600">
             ¥{formatCny(monthTotals.income)}
           </p>
         </div>
         <div>
-          <p className="text-xs text-slate-500">总支出</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">总支出</p>
           <p className="mt-1 font-semibold tabular-nums text-rose-600">
             ¥{formatCny(monthTotals.expense)}
           </p>
         </div>
         <div>
-          <p className="text-xs text-slate-500">结余</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">结余</p>
           <p
             className={[
               'mt-1 font-semibold tabular-nums',
-              monthTotals.balance >= 0 ? 'text-slate-900' : 'text-rose-700',
+              monthTotals.balance >= 0
+                ? 'text-slate-900 dark:text-slate-100'
+                : 'text-rose-700 dark:text-rose-400',
             ].join(' ')}
           >
             ¥{formatCny(monthTotals.balance)}

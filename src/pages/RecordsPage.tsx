@@ -11,8 +11,8 @@ export function RecordsPage() {
     <div className="space-y-4">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">记录列表</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">记录列表</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             按日期倒序；共 {transactions.length} 条
           </p>
         </div>

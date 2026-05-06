@@ -23,6 +23,39 @@ npm run dev
 
 浏览器访问终端中提示的本地地址（一般为 `http://localhost:5173`）。
 
+### 终端提示「无法将 npm 项识别为…」
+
+说明当前 PowerShell **PATH 里没有 Node.js**。可以任选其一：
+
+1. **关掉 Cursor / 终端窗口再开一个新的**（安装 Node 后有时要重开才会刷新 PATH）。
+2. 在项目根目录用 PowerShell 执行（会自动尝试补上 Node 路径）：
+   ```powershell
+   cd d:\xproject\mini
+   .\dev.ps1
+   ```
+   若提示「无法加载，因为在此系统上禁止运行脚本」，可先执行：
+   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`（仅本用户），或改用：
+   `powershell -ExecutionPolicy Bypass -File .\dev.ps1`
+3. 在 PowerShell 里临时加入路径后再执行：
+   ```powershell
+   $env:Path = "$env:Path;C:\Program Files\nodejs"
+   cd d:\xproject\mini
+   npm run dev
+   ```
+4. **双击项目根目录的 `dev.cmd`**：会自动尝试把 `C:\Program Files\nodejs` 加入 PATH 并执行 `npm run dev`。
+5. 直接使用 npm 的 cmd 包装（不依赖 PATH）：
+   ```powershell
+   cd d:\xproject\mini
+   & "C:\Program Files\nodejs\npm.cmd" run dev
+   ```
+
+### 浏览器里一片空白
+
+本项目是 **Vite 工程**，必须通过开发服务器访问，**不要**用资源管理器直接双击打开 `index.html`（那样不会编译 TS，脚本无法加载，会白屏）。
+
+正确做法：先在本机成功执行 `npm run dev`，再在浏览器打开 **`http://localhost:5173`**。  
+若已执行 `npm run build`，可用 `npm run preview` 再打开终端里给出的地址。
+
 ## 构建与预览
 
 ```bash

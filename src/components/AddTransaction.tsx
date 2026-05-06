@@ -111,14 +111,17 @@ export function AddTransaction({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100"
+      className="space-y-5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800"
     >
       <div>
-        <label htmlFor="tx-amount" className="block text-sm font-medium text-slate-700">
+        <label
+          htmlFor="tx-amount"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
           金额
         </label>
-        <div className="mt-1 flex rounded-lg ring-1 ring-inset ring-slate-200 focus-within:ring-2 focus-within:ring-emerald-500">
-          <span className="flex items-center pl-3 text-slate-500">¥</span>
+        <div className="mt-1 flex rounded-lg ring-1 ring-inset ring-slate-200 focus-within:ring-2 focus-within:ring-emerald-500 dark:ring-slate-600">
+          <span className="flex items-center pl-3 text-slate-500 dark:text-slate-400">¥</span>
           <input
             id="tx-amount"
             name="amount"
@@ -128,13 +131,13 @@ export function AddTransaction({
             placeholder="0.00"
             value={amount}
             onChange={(ev) => setAmount(ev.target.value)}
-            className="block w-full min-w-0 border-0 bg-transparent py-2 pr-3 text-slate-900 placeholder:text-slate-400 focus:ring-0"
+            className="block w-full min-w-0 border-0 bg-transparent py-2 pr-3 text-slate-900 placeholder:text-slate-400 focus:ring-0 dark:text-slate-100 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
 
       <fieldset>
-        <legend className="text-sm font-medium text-slate-700">类型</legend>
+        <legend className="text-sm font-medium text-slate-700 dark:text-slate-300">类型</legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {(
             [
@@ -148,9 +151,9 @@ export function AddTransaction({
                 'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2 text-sm font-medium transition',
                 type === opt.value
                   ? opt.value === 'income'
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                    : 'border-rose-500 bg-rose-50 text-rose-800'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300',
+                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-600 dark:bg-emerald-950 dark:text-emerald-300'
+                    : 'border-rose-500 bg-rose-50 text-rose-800 dark:border-rose-600 dark:bg-rose-950 dark:text-rose-300'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500',
               ].join(' ')}
             >
               <input
@@ -168,7 +171,10 @@ export function AddTransaction({
       </fieldset>
 
       <div>
-        <label htmlFor="tx-category" className="block text-sm font-medium text-slate-700">
+        <label
+          htmlFor="tx-category"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
           分类
         </label>
         <select
@@ -176,7 +182,7 @@ export function AddTransaction({
           name="category"
           value={categorySelect}
           onChange={(ev) => setCategorySelect(ev.target.value)}
-          className="mt-1 block w-full rounded-lg border-0 bg-white py-2 pl-3 pr-10 text-slate-900 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-emerald-500"
+          className="mt-1 block w-full rounded-lg border-0 bg-white py-2 pl-3 pr-10 text-slate-900 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-emerald-500 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600"
         >
           {categoryOptions.map((p) => (
             <option key={p} value={p}>
@@ -192,13 +198,16 @@ export function AddTransaction({
             placeholder="输入自定义分类"
             value={customCategory}
             onChange={(ev) => setCustomCategory(ev.target.value)}
-            className="mt-2 block w-full rounded-lg border-0 bg-white px-3 py-2 text-slate-900 ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500"
+            className="mt-2 block w-full rounded-lg border-0 bg-white px-3 py-2 text-slate-900 ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600 dark:placeholder:text-slate-500"
           />
         )}
       </div>
 
       <div>
-        <label htmlFor="tx-date" className="block text-sm font-medium text-slate-700">
+        <label
+          htmlFor="tx-date"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
           日期
         </label>
         <input
@@ -207,13 +216,16 @@ export function AddTransaction({
           type="date"
           value={date}
           onChange={(ev) => setDate(ev.target.value)}
-          className="mt-1 block w-full rounded-lg border-0 bg-white px-3 py-2 text-slate-900 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-emerald-500"
+          className="mt-1 block w-full rounded-lg border-0 bg-white px-3 py-2 text-slate-900 ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-emerald-500 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600"
         />
       </div>
 
       <div>
-        <label htmlFor="tx-note" className="block text-sm font-medium text-slate-700">
-          备注 <span className="font-normal text-slate-400">（可选）</span>
+        <label
+          htmlFor="tx-note"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
+          备注 <span className="font-normal text-slate-400 dark:text-slate-500">（可选）</span>
         </label>
         <textarea
           id="tx-note"
@@ -222,12 +234,12 @@ export function AddTransaction({
           placeholder="补充说明"
           value={note}
           onChange={(ev) => setNote(ev.target.value)}
-          className="mt-1 block w-full resize-y rounded-lg border-0 bg-white px-3 py-2 text-slate-900 ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500"
+          className="mt-1 block w-full resize-y rounded-lg border-0 bg-white px-3 py-2 text-slate-900 ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-500 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600 dark:placeholder:text-slate-500"
         />
       </div>
 
       {error && (
-        <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 ring-1 ring-rose-100">
+        <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 ring-1 ring-rose-100 dark:bg-rose-950/50 dark:text-rose-300 dark:ring-rose-900">
           {error}
         </p>
       )}
